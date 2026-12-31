@@ -104,3 +104,53 @@ class TestTabComponent(unittest.TestCase):
             )
         )
         self.assertTrue(isinstance(tab._charts, list))
+
+    def test_tab_does_not_change_reused_chart_width(self):
+        for width in ("320px", "900px", "100%", "60%"):
+            with self.subTest(width=width):
+                bar = (
+                    Bar(init_opts=opts.InitOpts(width=width))
+                    .add_xaxis(["x"])
+                    .add_yaxis("A", [1])
+                )
+                self.assertNotIn("parentNode.clientWidth", bar.render_embed())
+                tab = Tab().add(bar, "Tab")
+                self.assertIn("parentNode.clientWidth", tab.render_embed())
+                html = bar.render_embed()
+                self.assertNotIn("parentNode.clientWidth", html)
+                self.assertIn(f"width:{width};", html)
+                self.assertIn("parentNode.clientWidth", tab.render_embed())
+
+    def test_jupyter_lab_tab_does_not_change_reused_chart_width(self):
+        from pyecharts.globals import CurrentConfig, NotebookType
+
+        for width in ("320px", "900px", "100%", "60%"):
+            with self.subTest(width=width):
+                bar = (
+                    Bar(init_opts=opts.InitOpts(width=width))
+                    .add_xaxis(["x"])
+                    .add_yaxis("A", [1])
+                )
+                with patch.object(
+                    CurrentConfig, "NOTEBOOK_TYPE", NotebookType.JUPYTER_LAB
+                ):
+                    html = Tab().add(bar, "Tab").render_notebook().__html__()
+                self.assertIn("parentNode.clientWidth", html)
+                html = bar.render_embed()
+                self.assertNotIn("parentNode.clientWidth", html)
+                self.assertIn(f"width:{width};", html)
+
+    def test_tab_does_not_change_chart_width_in_page(self):
+        from pyecharts.charts import Page
+
+        for width in ("320px", "900px", "100%", "60%"):
+            with self.subTest(width=width):
+                bar = (
+                    Bar(init_opts=opts.InitOpts(width=width))
+                    .add_xaxis(["x"])
+                    .add_yaxis("A", [1])
+                )
+                Tab().add(bar, "Tab").render_embed()
+                html = Page().add(bar).render_embed()
+                self.assertNotIn("parentNode.clientWidth", html)
+                self.assertIn(f"width:{width};", html)

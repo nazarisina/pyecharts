@@ -12,7 +12,7 @@
     {% if chart._component_type in ("table", "image") %}
         {{ macro.gen_components_content(chart) }}
     {% else %}
-        {{ macro.render_chart_content(chart) }}
+        {{ macro.render_chart_content(chart, is_tab_chart=True) }}
     {% endif %}
 {% endfor %}
 {{ macro.switch_tabs() }}

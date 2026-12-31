@@ -20,7 +20,7 @@
             {% if c._component_type in ("table", "image") %}
                 {{ macro.gen_components_content(c) }}
             {% else %}
-                {{ macro.render_chart_content(c) }}
+                {{ macro.render_chart_content(c, is_tab_chart=True) }}
             {% endif %}
         {% endfor %}
     </div>

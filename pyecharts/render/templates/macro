@@ -1,4 +1,4 @@
-{%- macro render_chart_content(c) -%}
+{%- macro render_chart_content(c, is_tab_chart=False) -%}
     <div id="{{ c.chart_id }}" class="chart-container" style="width:{{ c.width }}; height:{{ c.height }}; {{ c.horizontal_center }}"></div>
     {% if c._geo_json_name and c._geo_json %}
     <script>
@@ -32,7 +32,7 @@
     </script>
     {% endif %}
     <script>
-        {% if c._is_tab_chart %}
+        {% if is_tab_chart %}
             document.getElementById('{{ c.chart_id }}').style.width = document.getElementById('{{ c.chart_id }}').parentNode.clientWidth + 'px';
         {% endif %}
         var chart_{{ c.chart_id }} = echarts.init(

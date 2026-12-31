@@ -128,8 +128,6 @@ class Tab(CompositeMixin):
 
     def _prepare_render(self):
         for c in self:
-            if not hasattr(c, "_is_tab_chart"):
-                setattr(c, "_is_tab_chart", True)
             if hasattr(c, "dump_options"):
                 c.json_contents = c.dump_options()
             if hasattr(c, "theme"):
